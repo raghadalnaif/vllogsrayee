@@ -82,6 +82,22 @@ a{text-decoration:none;color:inherit}
 .btn-login-hero:hover{background:var(--goldL);transform:translateY(-3px)}
 .btn-yt{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:50px;font-size:.95rem;font-weight:800;background:#FF0000;border:2px solid #FF0000;color:#fff;text-decoration:none;transition:.3s;font-family:inherit}
 .btn-yt:hover{background:#e60000;transform:translateY(-3px);box-shadow:0 8px 22px rgba(255,0,0,.28)}
+/* ===== قسم بودكاست فرة الخميس ===== */
+.podcast-sec{background:linear-gradient(135deg,#241633 0%,#5a3330 48%,#b9602f 100%);color:#fff;padding:66px 20px;overflow:hidden}
+.pod-wrap{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:42px;flex-wrap:wrap}
+.pod-cover{position:relative;flex:0 0 auto;width:290px;max-width:100%;border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);display:block;transition:transform .35s var(--spring)}
+.pod-cover:hover{transform:translateY(-4px)}
+.pod-cover img{width:100%;display:block}
+.pod-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.pod-play i{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.92);color:#b9602f;display:flex;align-items:center;justify-content:center;font-size:1.5rem;padding-right:5px;transition:.3s;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.pod-cover:hover .pod-play i{transform:scale(1.1);background:#fff}
+.pod-text{flex:1;min-width:260px}
+.pod-label{font-size:.9rem;font-weight:700;opacity:.85;letter-spacing:1px}
+.pod-title{font-size:3rem;font-weight:900;margin:6px 0 12px;line-height:1;color:#fff}
+.pod-tag{font-size:1.08rem;opacity:.93;line-height:1.85;margin-bottom:10px}
+.pod-handle{font-size:.95rem;opacity:.8;direction:ltr;text-align:right;margin-bottom:22px;font-weight:700}
+.podcast-sec .btn-yt{box-shadow:0 10px 28px rgba(0,0,0,.35)}
+@media(max-width:640px){.pod-wrap{flex-direction:column;text-align:center}.pod-handle{text-align:center}.pod-title{font-size:2.4rem}.pod-cover{width:230px}}
 .sub-login-cta{background:linear-gradient(135deg,rgba(74,124,89,.07),rgba(74,124,89,.03));border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:48px 20px}
 .sub-login-cta .inner{max-width:700px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .sub-login-cta .txt .tag{font-size:.72rem;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
@@ -584,7 +600,7 @@ footer{background:#D8EDD8;border-top:1px solid var(--border);padding:42px 48px 2
     <li><a href="#discounts">أكواد الخصم</a></li>
     <li><a href="#blog">البلوقز</a></li>
     <li><a href="#tiktok">تيك توك</a></li>
-    <li><a href="https://www.youtube.com/@Vllogsraye" target="_blank" rel="noopener" style="color:#FF0000"><i class="fab fa-youtube"></i> البودكاست</a></li>
+    <li><a href="#podcast" style="color:#b9602f"><i class="fas fa-podcast"></i> البودكاست</a></li>
     <li><a href="https://wa.me/966502212387" target="_blank" class="nav-wa"><i class="fab fa-whatsapp"></i> واتساب</a></li>
     <li><a href="https://app.vllogsraye.com" class="nav-login"><i class="fas fa-user-circle"></i> دخول المتابعات</a></li>
     <li><a href="#packages" class="nav-cta">اشتري الآن</a></li>
@@ -598,7 +614,7 @@ footer{background:#D8EDD8;border-top:1px solid var(--border);padding:42px 48px 2
   <a href="#discounts" onclick="toggleNav()">🎁 أكواد الخصم</a>
   <a href="#blog" onclick="toggleNav()">البلوقز</a>
   <a href="#tiktok" onclick="toggleNav()">تيك توك</a>
-  <a href="https://www.youtube.com/@Vllogsraye" target="_blank" rel="noopener" onclick="toggleNav()" style="color:#FF0000;font-weight:700">▶ بودكاست فرة الخميس</a>
+  <a href="#podcast" onclick="toggleNav()" style="color:#b9602f;font-weight:700">🎙️ بودكاست فرة الخميس</a>
   <a href="https://wa.me/966502212387" target="_blank" onclick="toggleNav()" style="color:#4ade80">واتساب للاستفسار</a>
   <a href="https://app.vllogsraye.com" style="color:var(--gold);font-weight:700">👤 دخول المتابعات</a>
   <a href="#packages" onclick="toggleNav()" style="color:var(--gold);font-weight:700">اشتري الآن ←</a>
@@ -934,6 +950,23 @@ footer{background:#D8EDD8;border-top:1px solid var(--border);padding:42px 48px 2
         <a href="#packages" class="btn-gold"><i class="fas fa-shopping-cart"></i> حمّلي الجدول</a>
       </div>
       <div class="sched-card fi" id="schedCard"></div>
+    </div>
+  </div>
+</section>
+
+<!-- بودكاست فرة الخميس -->
+<section class="sec podcast-sec" id="podcast">
+  <div class="pod-wrap">
+    <a href="https://www.youtube.com/@Vllogsraye" target="_blank" rel="noopener" class="pod-cover">
+      <img src="/assets/podcast-farah-square.jpg" alt="بودكاست فرة الخميس" loading="lazy">
+      <span class="pod-play"><i class="fas fa-play"></i></span>
+    </a>
+    <div class="pod-text">
+      <div class="pod-label">🎙️ بودكاست</div>
+      <h2 class="pod-title">فرة الخميس</h2>
+      <p class="pod-tag">كل خميس فرّة وموضوع، قهوة، سيارة، وسالفة تستاهل</p>
+      <div class="pod-handle">@Vllogsraye</div>
+      <a href="https://www.youtube.com/@Vllogsraye" target="_blank" rel="noopener" class="btn-yt"><i class="fab fa-youtube"></i> تابع البودكاست على يوتيوب</a>
     </div>
   </div>
 </section>
