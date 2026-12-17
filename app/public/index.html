@@ -23,7 +23,7 @@
 <div class="login-wrap">
   <div class="login-card">
     <div class="logo">vllogsraye<small>منصة المتابعة الشخصية</small></div>
-    <p class="welcome">سجّلي دخولك لمتابعة جدولك وتمارينك 💪</p>
+    <p class="welcome">سجّل الدخول لمتابعة الجدول والتمارين 💪</p>
     <div class="err" id="err"></div>
     <form id="loginForm">
       <div class="field">
@@ -62,7 +62,7 @@ form.addEventListener('submit',async e=>{
     const d=await r.json();
     if(!r.ok){err.textContent=d.message||'خطأ في الدخول';err.classList.add('show');btn.disabled=false;btn.textContent='دخول';return;}
     location.href = d.role==='admin' ? '/admin.html' : '/trainee.html';
-  }catch(_){err.textContent='تعذّر الاتصال، حاولي مرة ثانية';err.classList.add('show');btn.disabled=false;btn.textContent='دخول';}
+  }catch(_){err.textContent='تعذّر الاتصال، حاول مرة ثانية';err.classList.add('show');btn.disabled=false;btn.textContent='دخول';}
 });
 </script>
 </body>

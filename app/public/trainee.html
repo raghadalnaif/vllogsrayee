@@ -233,21 +233,21 @@
   <!-- تمريني -->
   <div class="page" id="p-plan">
     <h2 class="page-h">جدولي التدريبي</h2>
-    <p class="page-sub">سجّلي الوزن والتكرارات لكل ست — تقريرك يصل المدربة تلقائياً</p>
+    <p class="page-sub">تسجيل الوزن والتكرارات لكل ست — التقرير يصل المدرب تلقائياً</p>
     <div id="planBody"><div class="empty">جاري التحميل...</div></div>
   </div>
 
   <!-- وجباتي -->
   <div class="page" id="p-meals">
     <h2 class="page-h">قائمة وجباتي</h2>
-    <p class="page-sub">وجبات محسوبة السعرات — اضغطي + لتسجيلها مباشرة في السعرات</p>
+    <p class="page-sub">وجبات محسوبة السعرات — زر + لتسجيلها مباشرة في السعرات</p>
     <div id="mealsBody"></div>
   </div>
 
   <!-- السعرات -->
   <div class="page" id="p-cal">
     <h2 class="page-h">سعراتي اليوم</h2>
-    <p class="page-sub">أضيفي وجباتك لمتابعة السعرات والبروتين</p>
+    <p class="page-sub">إضافة الوجبات لمتابعة السعرات والبروتين</p>
     <!-- تبديل بين الإدخال اليدوي وإجمالي MFP -->
     <div style="display:flex;gap:8px;margin-bottom:14px">
       <button class="btn" id="calTab1" onclick="switchCalTab(1)" style="flex:1">✏️ إدخال يدوي</button>
@@ -269,11 +269,11 @@
     <!-- إجمالي MFP -->
     <div id="calMfp" style="display:none">
       <div class="mfp-guide">
-        <b>📱 كيف تستخدمين MyFitnessPal بسرعة:</b>
-        ١. افتحي التطبيق واضغطي على "Diary" في الأسفل<br>
-        ٢. سجّلي وجباتك يدوياً أو بالباركود<br>
-        ٣. في الأسفل ستجدين "Nutrition" — اضغطيها<br>
-        ٤. اكتبي الأرقام هنا مرة واحدة بدل إدخال كل وجبة
+        <b>📱 طريقة استخدام MyFitnessPal بسرعة:</b>
+        ١. فتح التطبيق والضغط على "Diary" في الأسفل<br>
+        ٢. تسجيل الوجبات يدوياً أو بالباركود<br>
+        ٣. في الأسفل يوجد "Nutrition" — الضغط عليها<br>
+        ٤. إدخال الأرقام هنا مرة واحدة بدل كل وجبة
       </div>
       <div class="card">
         <div style="font-weight:800;margin-bottom:12px">🔢 إجمالي يومك من MFP</div>
@@ -285,7 +285,7 @@
           <div class="field"><label>كارب (g)</label><input class="input" id="mCarb" type="number" inputmode="numeric" placeholder="مثلاً: 160"></div>
           <div class="field"><label>دهون (g)</label><input class="input" id="mFat" type="number" inputmode="numeric" placeholder="مثلاً: 55"></div>
         </div>
-        <button class="btn full" onclick="submitMfp()">✓ سجّلي إجمالي اليوم</button>
+        <button class="btn full" onclick="submitMfp()">✓ تسجيل الإجمالي</button>
         <div class="muted" style="font-size:.75rem;margin-top:8px;text-align:center">يُسجَّل كسجل واحد بعنوان "إجمالي MFP"</div>
       </div>
     </div>
@@ -296,7 +296,7 @@
   <!-- التقدم -->
   <div class="page" id="p-prog">
     <h2 class="page-h">تقدمي</h2>
-    <p class="page-sub">سجّلي قياساتك أسبوعياً وشوفي تطورك</p>
+    <p class="page-sub">تسجيل القياسات أسبوعياً ومتابعة التطور</p>
     <div id="progBody"><div class="empty">جاري التحميل...</div></div>
   </div>
 
@@ -394,7 +394,7 @@
   <div>
     <div class="pr-title">رقم قياسي جديد!</div>
     <div class="pr-sub"></div>
-    <div style="font-size:.74rem;opacity:.9;margin-top:2px">استمري — أنتِ تتطوّرين 💪</div>
+    <div style="font-size:.74rem;opacity:.9;margin-top:2px">التقدّم مستمر 💪</div>
   </div>
 </div>
 
@@ -403,8 +403,8 @@
   <div class="modal" style="max-width:560px;padding:0;overflow:hidden;display:flex;flex-direction:column;max-height:88vh">
     <div style="padding:18px 20px 12px;border-bottom:1px solid var(--border);position:relative">
       <button class="x" onclick="closePicker()" style="top:16px;left:16px">✕</button>
-      <h3 style="margin:0 0 12px;text-align:center">أضيفي تمريناً</h3>
-      <input class="input" id="pickerSearch" placeholder="🔍 ابحثي باسم التمرين (عربي أو English)" oninput="renderPicker()">
+      <h3 style="margin:0 0 12px;text-align:center">إضافة تمرين</h3>
+      <input class="input" id="pickerSearch" placeholder="🔍 البحث باسم التمرين (عربي أو English)" oninput="renderPicker()">
       <div class="muscle-chips" id="muscleChips"></div>
     </div>
     <div id="pickerList" style="overflow-y:auto;padding:8px 16px 16px;flex:1"></div>
@@ -462,10 +462,10 @@ async function loadHome() {
   const remDismissed = localStorage.getItem('dismiss_meas') === dStr;
   const cycDismissed = localStorage.getItem('dismiss_cycle') === dStr;
   document.getElementById('homeBody').innerHTML = `
-    ${d.coachNote ? `<div class="coach-note"><div class="from">📌 رسالة من مدربتك</div><div class="msg">${esc(d.coachNote)}</div></div>` : ''}
+    ${d.coachNote ? `<div class="coach-note"><div class="from">📌 رسالة من المدرب</div><div class="msg">${esc(d.coachNote)}</div></div>` : ''}
     ${(d.needsMeasurement && !remDismissed) ? `<div class="reminder-banner dismissable" onclick="go('prog')" style="cursor:pointer">
       <span class="rb-ic">📏</span>
-      <div class="rb-txt">${d.lastMeasurementDays===null ? 'سجّلي قياساتك الأولى (وزن + سنتيمترات) لنبدأ متابعة تطوّرك' : 'مرّ '+d.lastMeasurementDays+' يوم على آخر قياس — حدّثي قياساتك الأسبوعية'}</div>
+      <div class="rb-txt">${d.lastMeasurementDays===null ? 'تسجيل القياسات الأولى (وزن + سنتيمترات) لبدء متابعة التطور' : 'مرّ '+d.lastMeasurementDays+' يوم على آخر قياس — حدّثي قياساتك الأسبوعية'}</div>
       <button class="banner-x" onclick="event.stopPropagation();dismissBanner('meas',this)">✕</button>
     </div>` : ''}
     <div style="margin-bottom:14px">
@@ -520,22 +520,22 @@ async function loadHome() {
 }
 
 function renderTodayWorkout(d) {
-  if (!d.hasPlan) return `<div class="card"><div class="empty">لم يتم إسناد جدول لك بعد — تواصلي مع المدربة 💬</div></div>`;
+  if (!d.hasPlan) return `<div class="card"><div class="empty">لم يتم إسناد جدول بعد — التواصل مع المدرب 💬</div></div>`;
   const td = d.todayDay;
   const done = d.doneTodayCount > 0;
-  const daysChip = `<div class="tc-daysleft">⏳ باقي ${d.daysLeft} يوم على اشتراكك</div>`;
+  const daysChip = `<div class="tc-daysleft">⏳ باقي ${d.daysLeft} يوم على الاشتراك</div>`;
   if (done) {
     return `<div class="today-card done">
-      <div class="tc-done">🎉 أنهيتِ تمرين اليوم — أحسنتِ!</div>
-      ${td ? `<div class="tc-next">تمرينك القادم: <b>${esc(td.title)}</b></div>
-        <button class="btn full" onclick="startToday(${td.id})">ابدئي التمرين القادم</button>` : ''}
+      <div class="tc-done">🎉 تم إنجاز تمرين اليوم</div>
+      ${td ? `<div class="tc-next">التمرين القادم: <b>${esc(td.title)}</b></div>
+        <button class="btn full" onclick="startToday(${td.id})">بدء التمرين القادم</button>` : ''}
       ${daysChip}
     </div>`;
   }
   return `<div class="today-card">
     <div class="tc-label">💪 تمرين اليوم</div>
     <div class="tc-title">${td ? esc(td.title) : 'تمرين'}</div>
-    <button class="btn full" onclick="startToday(${td ? td.id : 0})">▶ ابدئي تمرين اليوم</button>
+    <button class="btn full" onclick="startToday(${td ? td.id : 0})">▶ بدء تمرين اليوم</button>
     ${daysChip}
   </div>`;
 }
@@ -641,7 +641,7 @@ function warmupCard(d) {
   else                      { kind = '🔥 إحماء عام'; color = '#4A7C59'; ex = ['دوران الكتفين والورك','رفع الركبتين 20 عدة','قرفصاء بوزن الجسم 15 عدة','إحماء ديناميكي 5-8 دقائق']; }
   return `<div class="warmup-card" style="border-color:${color}">
     <div class="warmup-head" style="color:${color}">⚠️ لا تنسي الإحماء — ${kind}</div>
-    <div class="warmup-sub">5-10 دقائق إحماء قبل التمرين تقلل الإصابات وترفع أداءك. ابدئي بهذه الحركات:</div>
+    <div class="warmup-sub">5-10 دقائق إحماء قبل التمرين تقلل الإصابات وترفع أداءك. ابدأ بهذه الحركات:</div>
     <ul class="warmup-list">${ex.map(e => `<li>${e}</li>`).join('')}</ul>
     <button class="warmup-btn" style="background:${color}" onclick="go('guide')">▶ افتحي روتين الإحماء بالفيديو</button>
   </div>`;
@@ -666,9 +666,9 @@ function renderDay(d) {
     <div style="margin-top:12px">
       ${d.exercises.length ? d.exercises.map(ex => renderExercise(ex)).join('') : '<div class="muted">لا تمارين في هذا اليوم</div>'}
     </div>
-    <button class="add-ex-btn" onclick="openAddExercise(${d.id})">➕ أضيفي تمريناً من عندك</button>
+    <button class="add-ex-btn" onclick="openAddExercise(${d.id})">➕ إضافة تمرين</button>
     <button class="complete-day-btn ${complete ? 'visible' : ''}" id="done-btn-${d.id}" onclick="completeDay(${d.id})">
-      🎉 أنهيت تمرين اليوم — سجّلي إتمامه!
+      🎉 تم إنجاز التمرين — تسجيل الإتمام
     </button>
     <div class="cardio-card">
       <h4>🏃 كارديو بعد التمرين</h4>
@@ -679,7 +679,7 @@ function renderDay(d) {
         <div class="field">
           <label>الجهاز</label>
           <select class="input" id="cardio-machine-${d.id}">
-            <option value="">اختاري الجهاز</option>
+            <option value="">اختيار الجهاز</option>
             <option>تريدميل</option>
             <option>دراجة ثابتة</option>
             <option>إليبتيكال</option>
@@ -692,7 +692,7 @@ function renderDay(d) {
           <label>المدة (دقيقة)</label>
           <input class="input" type="number" inputmode="numeric" id="cardio-dur-${d.id}" placeholder="15">
         </div>
-        <button class="btn" style="align-self:flex-end;white-space:nowrap" onclick="logCardio(${d.id})">✓ سجّلي</button>
+        <button class="btn" style="align-self:flex-end;white-space:nowrap" onclick="logCardio(${d.id})">✓ تسجيل</button>
       </div>
     </div>
   </div>`;
@@ -808,7 +808,7 @@ async function logSet(peId, exId, setNum, totalSets) {
     if (status) status.textContent = '✓';
     const chev = document.getElementById('ex-chev-' + peId);
     if (chev) chev.textContent = '';
-    if (!pr) toast('أحسنتِ! أكملتِ التمرين ✓');
+    if (!pr) toast('تم إكمال التمرين ✓');
   } else {
     if (status) status.textContent = doneCount + '/' + totalSets;
   }
@@ -842,7 +842,7 @@ async function completeDay(dayId) {
   const r = await api('/api/trainee/complete-workout', {method:'POST', body:{plan_day_id:dayId, duration_min:dur}});
   if (!r) return;
   workoutStart = null; FOCUS_DAY = null; PLAN_SHOW_ALL = false;
-  toast(`🎉 أنهيتِ تمرينك${dur > 0 ? ' في ' + dur + ' دقيقة' : ''} ✓`);
+  toast(`🎉 تم إنجاز التمرين${dur > 0 ? ' في ' + dur + ' دقيقة' : ''} ✓`);
   await loadHome();
   go('home');
 }
@@ -889,13 +889,13 @@ async function editSet(peId, setNum, logId) {
     if (st) st.textContent = (PLAN_LOGS[peId]||[]).length + '/' + (ex.sets||3);
   }
   updateDayProgress();
-  toast('جاهزة للتعديل ✏️');
+  toast('جاهز للتعديل ✏️');
 }
 
 async function logCardio(dayId) {
   const machine = document.getElementById('cardio-machine-' + dayId).value;
   const dur = document.getElementById('cardio-dur-' + dayId).value;
-  if (!machine) { toast('اختاري الجهاز أولاً', true); return; }
+  if (!machine) { toast('يلزم اختيار الجهاز أولاً', true); return; }
   if (!dur || parseInt(dur) < 1) { toast('أدخلي مدة الكارديو', true); return; }
   await api('/api/trainee/log-cardio', { method: 'POST', body: { machine, duration_min: dur } });
   toast('🏃 تم تسجيل الكارديو: ' + machine + ' ' + dur + ' دقيقة ✓');
@@ -937,7 +937,7 @@ function renderGuide() {
     <div class="guide-step"><div class="step-num">1</div><div class="step-body"><h4>الوصول والتحضير</h4><p>بدّلي ملابس التمرين، اشربي ماء (250-300 مل)، ضعي السماعات وجهّزي الموسيقى المحفزة</p></div></div>
     <div class="guide-step"><div class="step-num">2</div><div class="step-body"><h4>الإحماء الديناميكي — 8-10 دقائق</h4><p>لا تتجاهلي هذه الخطوة أبداً — تُقلل الإصابات وترفع الأداء</p></div></div>
     <div class="guide-step"><div class="step-num">3</div><div class="step-body"><h4>التمارين الرئيسية — 40-55 دقيقة</h4><p>ابدئي بالتمارين المركبة (الثقيلة) ثم انتقلي للعزل. اتبعي الجدول بالترتيب المذكور تماماً</p></div></div>
-    <div class="guide-step"><div class="step-num">4</div><div class="step-body"><h4>الكارديو — 15-20 دقيقة بعد الأوزان</h4><p>تريدميل منحدر (8-12%) سرعة 5-6، دراجة هوائية، أو إليبتيكال. الهدف: 120-140 ضربة قلب/دقيقة. سجّليه هنا في التطبيق</p></div></div>
+    <div class="guide-step"><div class="step-num">4</div><div class="step-body"><h4>الكارديو — 15-20 دقيقة بعد الأوزان</h4><p>تريدميل منحدر (8-12%) سرعة 5-6، دراجة هوائية، أو إليبتيكال. الهدف: 120-140 ضربة قلب/دقيقة. سجّله هنا في التطبيق</p></div></div>
     <div class="guide-step"><div class="step-num">5</div><div class="step-body"><h4>التمدد والإطالة — 8-10 دقائق</h4><p>تمدد ثابت بعد التمرين فقط — العضلات دافئة فيُعطي نتائج أفضل</p></div></div>
     <div class="guide-step"><div class="step-num">6</div><div class="step-body"><h4>بعد التمرين مباشرة</h4><p>اشربي ماء (500-700 مل)، أكلي وجبتك البروتينية خلال 30-60 دقيقة — هذه أهم وجبة في اليوم</p></div></div>
 
@@ -957,7 +957,7 @@ function renderGuide() {
         </div>
         <a href="${e.v}" target="_blank" rel="noopener noreferrer"
           style="display:inline-flex;align-items:center;gap:5px;padding:5px 12px;background:#ff0000;color:#fff;border-radius:8px;font-size:.75rem;font-weight:800;text-decoration:none;white-space:nowrap;flex-shrink:0">
-          <i class="fab fa-youtube"></i> شاهدي
+          <i class="fab fa-youtube"></i> مشاهدة
         </a>
       </div>`).join('')}
     </div>
@@ -988,7 +988,7 @@ function renderGuide() {
         </div>
         <a href="${s.v}" target="_blank" rel="noopener noreferrer"
           style="display:inline-flex;align-items:center;gap:5px;padding:5px 12px;background:#ff0000;color:#fff;border-radius:8px;font-size:.75rem;font-weight:800;text-decoration:none;white-space:nowrap;flex-shrink:0">
-          <i class="fab fa-youtube"></i> شاهدي
+          <i class="fab fa-youtube"></i> مشاهدة
         </a>
       </div>`).join('')}
     </div>
@@ -1112,7 +1112,7 @@ function renderGuide() {
       </div>
       ${[
         {t:'😴 إرهاق لا يتحسن بالنوم',b:'لو استيقظتِ تعبانة رغم النوم الكافي لأكثر من 3 أيام — جسمك يقول "أعطني راحة". خففي الحمل 40% هذا الأسبوع'},
-        {t:'📉 انخفاض الأداء المستمر',b:'لو أوزانك تنزل لا ترتفع لأسبوعين — مش كسل، الجسم محتاج راحة أو تغيير في البرنامج. تواصلي مع مدربتك'},
+        {t:'📉 انخفاض الأداء المستمر',b:'لو أوزانك تنزل لا ترتفع لأسبوعين — مش كسل، الجسم محتاج راحة أو تغيير في البرنامج. التواصل مع المدرب'},
         {t:'🤒 مرض متكرر',b:'كثرة الزكام والأمراض علامة أن الجهاز المناعي ضعيف من الإرهاق. خذي أسبوع راحة كامل'},
         {t:'😤 فقدان الشغف',b:'لو بدأتِ تكرهين التمرين — ليس ضعفاً، هو إشارة Burnout. قسّمي: هل تأخذين راحة كافية؟ هل تنامين جيداً؟ هل التغذية كافية؟'},
         {t:'💓 ألم في الصدر أو دوخة',b:'توقفي فوراً وأخبري المشرف. لا تكملي التمرين. هذه علامات خطيرة تستوجب الاستشارة الطبية فوراً'},
@@ -1136,7 +1136,7 @@ function renderGuide() {
 
     <div class="card" style="background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;border:none;text-align:center;margin-top:4px">
       <div style="font-size:1rem;font-weight:900;margin-bottom:6px">💪 النتائج تجيء من الاستمرارية والالتزام</div>
-      <div style="font-size:.82rem;opacity:.9">70% التزام لمدة طويلة أفضل بكثير من الكمال لشهر واحد فقط — ابدئي ولا تتوقفي</div>
+      <div style="font-size:.82rem;opacity:.9">70% التزام لمدة طويلة أفضل بكثير من الكمال لشهر واحد فقط — البداية والاستمرار دون توقّف</div>
     </div>
     <div style="text-align:center;font-size:.66rem;color:var(--muted);margin-top:10px">صور التمارين: Everkinetic &amp; Wikimedia Commons (CC BY-SA) — free-exercise-db (Public Domain)</div>`;
 }
@@ -1146,7 +1146,7 @@ function mediaTag(url, name) {
     style="display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:9px 16px;
     background:#ff0000;color:#fff;border-radius:11px;font-size:.82rem;font-weight:800;
     text-decoration:none;font-family:inherit">
-    <i class="fab fa-youtube"></i> شاهدي تكنيك التمرين</a>`;
+    <i class="fab fa-youtube"></i> مشاهدة طريقة الأداء</a>`;
   if (url) {
     if (/\.(mp4|webm|mov)$/i.test(url)) return `<video class="ex-media" src="${esc(url)}" controls muted playsinline></video>`;
     if (/\.(gif|jpg|jpeg|png|webp)$/i.test(url)) return `<img class="ex-media" src="${esc(url)}" alt="تمرين" loading="lazy">`;
@@ -1279,13 +1279,13 @@ const MEAL_PLAN = {
     '☕ القهوة السوداء: بأي وقت — تجنّبيها مع وجبات الحديد بساعة على الأقل.',
   ],
   mfp:[
-    {step:'١',title:'حمّلي التطبيق',body:'MyFitnessPal — مجاني من App Store أو Google Play'},
-    {step:'٢',title:'أنشئي حساباً',body:'سجّلي الدخول بـ Google أو Apple أو أنشئي حساب بالإيميل — أقل من دقيقة'},
-    {step:'٣',title:'اضغطي "+" ثم Food',body:'في الصفحة الرئيسية ستجدين زر "+" في الأسفل — اختاري Food ثم الوجبة (Breakfast / Lunch / Dinner / Snack)'},
-    {step:'٤',title:'ابحثي عن الأكلة',body:'اكتبي باللغة العربية (مثل: صدر دجاج مشوي) أو بالإنجليزي (Grilled Chicken Breast 100g) — ستجدين نتائج كثيرة'},
-    {step:'٥',title:'استخدمي الباركود',body:'للمنتجات المعبّأة (تونه، يوغرت، عصائر): اضغطي على أيقونة الباركود وصوّري الكود مباشرة — أسرع وأدق'},
-    {step:'٦',title:'حدّدي الكمية',body:'غيّري الكمية بالجرام أو الحصة (مثل: 150g) ثم اضغطي "Add to Diary" ✓'},
-    {step:'٧',title:'تابعي ملخصك اليومي',body:'من Diary ستجدين إجمالي السعرات + الماكروز. لما تقتربين من الهدف اليومي — توقّفي عن الأكل'},
+    {step:'١',title:'تحميل التطبيق',body:'MyFitnessPal — مجاني من App Store أو Google Play'},
+    {step:'٢',title:'إنشاء حساب',body:'تسجيل الدخول بـ Google أو Apple أو إنشاء حساب بالإيميل — أقل من دقيقة'},
+    {step:'٣',title:'زر "+" ثم Food',body:'في الصفحة الرئيسية يوجد زر "+" في الأسفل — اختيار Food ثم الوجبة (Breakfast / Lunch / Dinner / Snack)'},
+    {step:'٤',title:'البحث عن الأكلة',body:'الكتابة بالعربية (مثل: صدر دجاج مشوي) أو بالإنجليزي (Grilled Chicken Breast 100g) — تظهر نتائج كثيرة'},
+    {step:'٥',title:'استخدام الباركود',body:'للمنتجات المعبّأة (تونه، يوغرت، عصائر): الضغط على أيقونة الباركود وتصوير الكود مباشرة — أسرع وأدق'},
+    {step:'٦',title:'تحديد الكمية',body:'تغيير الكمية بالجرام أو الحصة (مثل: 150g) ثم الضغط على "Add to Diary" ✓'},
+    {step:'٧',title:'متابعة الملخص اليومي',body:'من Diary يظهر إجمالي السعرات + الماكروز. عند الاقتراب من الهدف اليومي — التوقّف عن الأكل'},
   ]
 };
 
@@ -1323,7 +1323,7 @@ function renderMeals() {
             ${o.recipe?`<div class="meal-recipe">${o.recipe}</div>`:''}
             ${o.note?`<div class="meal-note-tip">${o.note}</div>`:''}
             <button class="meal-log-btn" onclick="logMeal('${o.name.replace(/'/g,"\\'")}',${o.k},${o.p},${o.c},${o.f})">
-              + سجّلي في السعرات
+              + تسجيل في السعرات
             </button>
           </div>`).join('')}
       </div>
@@ -1372,7 +1372,7 @@ function renderMeals() {
       </div>
       ${mfpSteps}
       <div style="background:#e8f0fe;border-radius:10px;padding:10px 12px;font-size:.8rem;color:#1565c0;line-height:1.7;margin-top:4px">
-        💡 <b>نصيحة الذهب:</b> سجّلي وجبة الغد قبل النوم — تضمنين أنك ستلتزمين بالخطة ولا تتجاوزين الهدف بدون قصد.
+        💡 <b>نصيحة الذهب:</b> تسجيل وجبة الغد قبل النوم — تضمنين أنك ستلتزمين بالخطة ولا تتجاوزين الهدف بدون قصد.
       </div>
     </div>`;
 }
@@ -1416,7 +1416,7 @@ async function loadCalories() {
 async function addCalorie() {
   const meal = document.getElementById('cMeal').value.trim();
   const kcal = document.getElementById('cKcal').value;
-  if (!meal||!kcal){toast('اكتبي اسم الوجبة والسعرات',true);return;}
+  if (!meal||!kcal){toast('يلزم اسم الوجبة والسعرات',true);return;}
   await api('/api/trainee/calories',{method:'POST',body:{
     meal_name:meal,calories:kcal,
     protein:document.getElementById('cProt').value||0,
@@ -1432,7 +1432,7 @@ async function delCal(id){await api('/api/trainee/calories/'+id,{method:'DELETE'
 function lineChart(points, opts={}) {
   // points: [{x:label, y:value}] بالترتيب الزمني
   const vals = points.map(p=>p.y).filter(v=>v!=null);
-  if (vals.length < 2) return '<div class="empty" style="padding:24px">سجّلي قياسين على الأقل لعرض الرسم البياني 📊</div>';
+  if (vals.length < 2) return '<div class="empty" style="padding:24px">يلزم قياسان على الأقل لعرض الرسم البياني 📊</div>';
   const W=300, H=140, pad=24;
   const min=Math.min(...vals), max=Math.max(...vals);
   const range=(max-min)||1;
@@ -1492,9 +1492,9 @@ async function loadProgress() {
   const cycleHtml = `
     <div class="cycle-card">
       <h4>🌸 الدورة الشهرية</h4>
-      ${cycle ? `<div style="font-size:.86rem;color:var(--g2);margin-bottom:10px">آخر دورة سجّلتيها: <b style="color:var(--gold)">${cycle.lastDate}</b>${cycle.daysSince>=0?` (قبل ${cycle.daysSince} يوم)`:''}</div>`
-              : `<div style="font-size:.84rem;color:var(--g2);margin-bottom:10px;line-height:1.6">سجّلي تاريخ بداية دورتك لتتابعيها بسهولة.</div>`}
-      <label style="display:block;font-size:.78rem;font-weight:700;color:var(--gold);margin-bottom:6px">متى بدأت دورتك؟</label>
+      ${cycle ? `<div style="font-size:.86rem;color:var(--g2);margin-bottom:10px">آخر دورة مسجّلة: <b style="color:var(--gold)">${cycle.lastDate}</b>${cycle.daysSince>=0?` (قبل ${cycle.daysSince} يوم)`:''}</div>`
+              : `<div style="font-size:.84rem;color:var(--g2);margin-bottom:10px;line-height:1.6">سجّل تاريخ بداية الدورة لمتابعتها بسهولة.</div>`}
+      <label style="display:block;font-size:.78rem;font-weight:700;color:var(--gold);margin-bottom:6px">متى بدأت الدورة؟</label>
       <input class="input" type="date" id="cyDate" style="margin-bottom:8px">
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
         <button class="btn ghost sm" onclick="cyQuick(0)">بدأت اليوم</button>
@@ -1510,8 +1510,8 @@ async function loadProgress() {
 
   box.innerHTML = `
     <div class="card" style="margin-bottom:14px">
-      <b>➕ سجّلي قياساتك اليوم</b>
-      <p class="muted" style="margin:4px 0 4px">عبّئي ما تقدرين — يفضّل أسبوعياً بنفس الوقت</p>
+      <b>➕ تسجيل القياسات</b>
+      <p class="muted" style="margin:4px 0 4px">يُفضّل التسجيل أسبوعياً بنفس الوقت</p>
       <div class="meas-grid">
         <div class="meas-field"><label>⚖️ الوزن (كجم)</label><input id="m-weight" type="number" step="0.1" inputmode="decimal" placeholder="مثال: 62.5"></div>
         <div class="meas-field"><label>📏 الخصر (سم)</label><input id="m-waist" type="number" step="0.1" inputmode="decimal" placeholder="سم"></div>
@@ -1567,7 +1567,7 @@ async function loadProgress() {
         <div style="margin-top:12px">
           <div style="display:flex;justify-content:space-between;font-weight:700;font-size:.82rem"><span>${x.log_date}</span><span style="color:var(--gold)">${x.sets} ست</span></div>
           <div class="bar"><i style="width:${Math.round(x.sets/maxSets*100)}%"></i></div>
-        </div>`).join('') : '<div class="empty">لا تمارين مسجّلة بعد — ابدئي أول تمرين 💪</div>'}
+        </div>`).join('') : '<div class="empty">لا تمارين مسجّلة بعد — ابدأ بأول تمرين 💪</div>'}
     </div>`;
 }
 
@@ -1578,7 +1578,7 @@ async function submitMeasurement() {
     thigh_cm:g('m-thigh'), arm_cm:g('m-arm'), chest_cm:g('m-chest')
   };
   const r = await api('/api/trainee/measurement', {method:'POST', body});
-  if (r) { toast('تم حفظ قياساتك ✓ استمري!'); loadProgress(); }
+  if (r) { toast('تم حفظ القياسات ✓'); loadProgress(); }
 }
 
 async function delMeasurement(id) {
@@ -1593,7 +1593,7 @@ function cyQuick(n) {
 }
 async function saveCyclePeriod() {
   const last = document.getElementById('cyDate').value;
-  if (!last) { toast('اختاري تاريخ بداية دورتك', true); return; }
+  if (!last) { toast('يلزم تحديد تاريخ بداية الدورة', true); return; }
   const r = await api('/api/trainee/cycle', {method:'POST', body:{last_period_date:last}});
   if (r) { toast('تم تسجيل تاريخ الدورة ✓'); loadProgress(); loadHome(); }
 }
