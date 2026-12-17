@@ -46,10 +46,17 @@
   --gold:#4A7C59;--gold2:#3D6B4A;--goldL:rgba(74,124,89,.1);--goldB:rgba(74,124,89,.25);
   --green:#16A34A;--greenL:rgba(22,163,74,.1);--greenB:rgba(22,163,74,.25);
   --white:#0F2D18;--g1:#2D5A3D;--g2:#5A7A66;--g3:#9AB5A3;
-  --border:rgba(74,124,89,.18);--font:'Cairo',sans-serif;--r:18px;
+  --border:rgba(74,124,89,.16);
+  --font:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Arabic','Cairo',system-ui,'Segoe UI',sans-serif;
+  --r:22px;
+  --spring:cubic-bezier(.34,1.3,.5,1);
 }
 html{scroll-behavior:smooth}
-body{font-family:var(--font);background:var(--bg0);color:var(--white);direction:rtl;overflow-x:hidden}
+body{font-family:var(--font);background:var(--bg0);color:var(--white);direction:rtl;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+/* سلاسة آبل: ظهور العناصر تدريجياً عند التمرير */
+.smooth section{opacity:0;transform:translateY(26px);transition:opacity .8s var(--spring),transform .8s var(--spring)}
+.smooth section.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.smooth section{opacity:1!important;transform:none!important;transition:none}}
 ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg0)}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
 a{text-decoration:none;color:inherit}
 
@@ -577,7 +584,7 @@ footer{background:#D8EDD8;border-top:1px solid var(--border);padding:42px 48px 2
     <li><a href="#discounts">أكواد الخصم</a></li>
     <li><a href="#blog">البلوقز</a></li>
     <li><a href="#tiktok">تيك توك</a></li>
-    <li><a href="https://www.youtube.com/@Vllogsraye" target="_blank" rel="noopener" style="color:#FF0000"><i class="fab fa-youtube"></i> يوتيوب</a></li>
+    <li><a href="https://www.youtube.com/@Vllogsraye" target="_blank" rel="noopener" style="color:#FF0000"><i class="fab fa-youtube"></i> البودكاست</a></li>
     <li><a href="https://wa.me/966502212387" target="_blank" class="nav-wa"><i class="fab fa-whatsapp"></i> واتساب</a></li>
     <li><a href="https://app.vllogsraye.com" class="nav-login"><i class="fas fa-user-circle"></i> دخول المتابعات</a></li>
     <li><a href="#packages" class="nav-cta">اشتري الآن</a></li>
@@ -591,7 +598,7 @@ footer{background:#D8EDD8;border-top:1px solid var(--border);padding:42px 48px 2
   <a href="#discounts" onclick="toggleNav()">🎁 أكواد الخصم</a>
   <a href="#blog" onclick="toggleNav()">البلوقز</a>
   <a href="#tiktok" onclick="toggleNav()">تيك توك</a>
-  <a href="https://www.youtube.com/@Vllogsraye" target="_blank" rel="noopener" onclick="toggleNav()" style="color:#FF0000;font-weight:700">▶ قناة يوتيوب</a>
+  <a href="https://www.youtube.com/@Vllogsraye" target="_blank" rel="noopener" onclick="toggleNav()" style="color:#FF0000;font-weight:700">▶ بودكاست فرة الخميس</a>
   <a href="https://wa.me/966502212387" target="_blank" onclick="toggleNav()" style="color:#4ade80">واتساب للاستفسار</a>
   <a href="https://app.vllogsraye.com" style="color:var(--gold);font-weight:700">👤 دخول المتابعات</a>
   <a href="#packages" onclick="toggleNav()" style="color:var(--gold);font-weight:700">اشتري الآن ←</a>
@@ -616,7 +623,7 @@ footer{background:#D8EDD8;border-top:1px solid var(--border);padding:42px 48px 2
       <div class="h-btns">
         <a href="#packages" class="btn-gold"><i class="fas fa-fire"></i> شوفي الباقات</a>
         <a href="https://wa.me/966502212387" target="_blank" class="btn-wa"><i class="fab fa-whatsapp"></i> تواصلي معي</a>
-        <a href="https://www.youtube.com/@Vllogsraye" target="_blank" rel="noopener" class="btn-yt"><i class="fab fa-youtube"></i> قناتي على يوتيوب</a>
+        <a href="https://www.youtube.com/@Vllogsraye" target="_blank" rel="noopener" class="btn-yt"><i class="fab fa-youtube"></i> بودكاست فرة الخميس</a>
         <a href="https://app.vllogsraye.com" class="btn-login-hero"><i class="fas fa-user-circle"></i> دخول المشتركات</a>
       </div>
     </div>
@@ -1886,6 +1893,17 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(location.hash==='#admin')showAdmin();
   localStorage.setItem('vl_schedule',JSON.stringify(S.days));
 });
+</script>
+<script>
+/* سلاسة آبل — ظهور الأقسام تدريجياً أثناء التمرير */
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('smooth');
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.08,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('section').forEach(s=>io.observe(s));
+})();
 </script>
 </body>
 </html>
