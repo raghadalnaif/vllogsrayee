@@ -1,3 +1,20 @@
+// ===== فحص التحديثات: يعيد تحميل التطبيق تلقائياً عند نشر نسخة جديدة =====
+(function () {
+  let myV = null;
+  async function check() {
+    try {
+      const r = await fetch('/api/version', { cache: 'no-store' });
+      const d = await r.json();
+      if (myV === null) myV = d.v;
+      else if (d.v !== myV) { myV = d.v; location.reload(); }
+    } catch (_) {}
+  }
+  check();
+  // عند العودة للتطبيق (فتحه من جديد) يتحقق من وجود تحديث
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+  setInterval(check, 60000);
+})();
+
 // ===== دوال مشتركة =====
 async function api(url, opts = {}) {
   const o = { headers: {}, ...opts };

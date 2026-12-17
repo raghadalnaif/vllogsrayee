@@ -32,11 +32,26 @@ const storage = multer.diskStorage({
   }
 });
 const upload = multer({ storage, limits: { fileSize: 25 * 1024 * 1024 } });
+// معرّف النسخة — يتغيّر عند كل إعادة تشغيل (نشر جديد) لتحديث التطبيق تلقائياً
+const BUILD_ID = Date.now();
+app.get('/api/version', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({ v: BUILD_ID });
+});
+
 app.use('/uploads', express.static(UPLOAD_DIR));
 app.use(express.static(path.join(__dirname, 'public'), {
+  etag: true,
   setHeaders: (res, p) => {
-    // اجعل صفحات HTML والسكربت تتحدّث دائماً (تمنع التخزين المؤقت القديم على الجوال)
-    if (p.endsWith('.html') || p.endsWith('.js')) res.setHeader('Cache-Control', 'no-cache');
+    // صفحات HTML: لا تُخزَّن إطلاقاً — دائماً أحدث نسخة (يحل مشكلة عدم التحديث على الجوال)
+    if (p.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('Expires', '0');
+    } else if (p.endsWith('.js') || p.endsWith('.css')) {
+      // السكربت والأنماط: يُعاد التحقق منها عند كل زيارة (تتحدّث فور تغيّرها)
+      res.setHeader('Cache-Control', 'no-cache');
+    }
   }
 }));
 
